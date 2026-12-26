@@ -681,8 +681,13 @@ with tab_hk_scan:
             with f1:
                 min_score_filter = st.slider("Min Contender Score", 40, 85, 65, step=5, key="hk_min_sc")
             with f2:
-             if only_overlays:
+                only_overlays = st.toggle("Show Only 💰 Value Overlays (Score ≥60 & WIN ≥6.0)", value=False)
+
+            st.subheader("🔥 Highest-Scoring Plays of the Meeting")
+            top_meeting = scan_df[scan_df["Score"] >= min_score_filter].copy()
+            if only_overlays:
                 top_meeting = scan_df[scan_df["IsOverlay"]].copy()
+
 
             top_meeting = top_meeting.sort_values(by=["Score", "EdgeOver2nd"], ascending=[False, False])
 
